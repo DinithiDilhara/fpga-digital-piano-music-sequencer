@@ -19,26 +19,25 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-
-
-`timescale 1ns / 1ps
-
 module tb_digital_piano;
 
     reg clk;
     reg reset;
-    reg [7:0] keys;
+    reg [7:0] buttons;
+
     wire audio_out;
+    wire audio_sd;
 
     // Instantiate the top module
     digital_piano_top uut (
         .clk(clk),
         .reset(reset),
-        .keys(keys),
-        .audio_out(audio_out)
+        .buttons(buttons),
+        .audio_out(audio_out),
+        .audio_sd(audio_sd)
     );
 
-    // 100 MHz clock
+    // 100 MHz clock generation
     initial begin
         clk = 0;
         forever #5 clk = ~clk;
@@ -46,50 +45,51 @@ module tb_digital_piano;
 
     // Test different piano keys
     initial begin
+
+        // Initial conditions
         reset = 1;
-        keys = 8'b00000000;
+        buttons = 8'b11111111;
 
         #100;
         reset = 0;
 
         // C4
-        keys = 8'b00000001;
+        buttons = 8'b11111110;
         #20000000;
 
         // D4
-        keys = 8'b00000010;
+        buttons = 8'b11111101;
         #20000000;
 
         // E4
-        keys = 8'b00000100;
+        buttons = 8'b11111011;
         #20000000;
 
         // F4
-        keys = 8'b00001000;
+        buttons = 8'b11110111;
         #20000000;
 
         // G4
-        keys = 8'b00010000;
+        buttons = 8'b11101111;
         #20000000;
 
         // A4
-        keys = 8'b00100000;
+        buttons = 8'b11011111;
         #20000000;
 
         // B4
-        keys = 8'b01000000;
+        buttons = 8'b10111111;
         #20000000;
 
         // C5
-        keys = 8'b10000000;
+        buttons = 8'b01111111;
         #20000000;
 
         // Stop
-        keys = 8'b00000000;
+        buttons = 8'b11111111;
         #1000;
 
         $finish;
     end
 
 endmodule
-
